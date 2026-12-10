@@ -1,0 +1,10 @@
+.build/
+.venv/
+__pycache__/
+.DS_Store
+*.py[cod]
+.env
+.env.*
+.aws/
+.streamlit/secrets.toml
+infra/express-launch.json

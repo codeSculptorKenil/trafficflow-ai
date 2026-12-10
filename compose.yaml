@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    environment:
+      TRAFFICFLOW_LOCAL_API: http://api:8000/predict
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"

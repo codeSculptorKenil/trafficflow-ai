@@ -1,0 +1,10 @@
+.build
+.git
+.env
+.env.*
+.aws
+.streamlit/secrets.toml
+infra/express-launch.json
+.venv
+__pycache__
+**/__pycache__
